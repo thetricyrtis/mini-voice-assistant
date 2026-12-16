@@ -1,0 +1,66 @@
+[audio]
+device_id = 18
+sample_rate = 16000
+channels = 1
+dtype = "int16"
+
+[vosk]
+model_path = "models/vosk-model-small-en-us-0.15"
+recognition_timeout = 5
+
+[tts]
+enabled = true
+engine = "pyttsx3"
+voice_speed = 150
+voice_volume = 1.0
+
+[app]
+language = "en"
+debug = false
+mode = "single_shot"
+max_retries = 3
+
+[[commands]]
+keywords = ["hello assistant", "hi assistant", "hey assistant"]
+response = "Hello! How can I help you?"
+action = "none"
+
+[[commands]]
+keywords = ["what time is it", "current time", "tell me the time"]
+response_template = "The time is {time}"
+action = "get_time"
+
+[[commands]]
+keywords = ["exit assistant", "stop assistant", "goodbye"]
+response = "Goodbye!"
+action = "exit"
+
+[[commands]]
+keywords = ["open browser", "launch firefox", "start browser"]
+response = "Opening browser..."
+action = "run_command"
+command_to_run = "helium-browser"
+
+[[commands]]
+keywords = ["open terminal", "launch terminal"]
+response = "Opening terminal..."
+action = "run_command"
+command_to_run = "kitty"
+
+[[commands]]
+keywords = ["volume up", "increase volume"]
+response = "Volume increased"
+action = "run_command"
+command_to_run = "pactl set-sink-volume @DEFAULT_SINK@ +5%"
+
+[[commands]]
+keywords = ["volume down", "decrease volume"]
+response = "Volume decreased"
+action = "run_command"
+command_to_run = "pactl set-sink-volume @DEFAULT_SINK@ -5%"
+
+[[commands]]
+keywords = ["mute", "silence"]
+response = "Muted"
+action = "run_command"
+command_to_run = "pactl set-sink-mute @DEFAULT_SINK@ toggle"
